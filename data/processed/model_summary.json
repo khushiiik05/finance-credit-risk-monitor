@@ -1,0 +1,48 @@
+{
+  "model": "logistic regression",
+  "inputs": [
+    "worst_delay_6m",
+    "months_late_6m",
+    "utilization",
+    "months_no_balance_6m",
+    "limit_bal",
+    "latest_status"
+  ],
+  "test_metrics": {
+    "AUC": 0.7577,
+    "Gini": 0.5154,
+    "KS": 0.4038
+  },
+  "random_forest_test_metrics": {
+    "AUC": 0.7704,
+    "Gini": 0.5408,
+    "KS": 0.4153
+  },
+  "feature_set_cv_auc": {
+    "All candidates (incl. age, education)": 0.7706,
+    "Without age": 0.7697,
+    "Without age and education": 0.7684,
+    "Lean set (chosen)": 0.7686
+  },
+  "cost_assumption": {
+    "missed_default": 5,
+    "needless_call": 1
+  },
+  "threshold": 0.16,
+  "test_confusion_matrix": {
+    "tn": 3957,
+    "fp": 1884,
+    "fn": 498,
+    "tp": 1161
+  },
+  "top_two_deciles_test": {
+    "customers": 1499,
+    "defaults": 822,
+    "share_of_customers": 0.19986666666666666,
+    "share_of_defaults": 0.49547920433996384,
+    "default_rate": 0.5483655770513676
+  },
+  "train_rows": 22500,
+  "test_rows": 7500,
+  "seed": 42
+}

@@ -1,0 +1,8 @@
+input,coefficient,odds_ratio
+Latest status: 2+ months late (vs current),1.4950434628801437,4.459530372669896
+"Months late, last 6 months",0.3406928563898457,1.405921354779539
+"Worst delay, last 6 months (months)",0.24531391955140142,1.2780224464728824
+Credit limit (log),-0.21108160393691747,0.8097079888255565
+"Months with no balance, last 6",0.20580129720203325,1.2285090715513707
+Latest status: 1 month late (vs current),0.20050192532915298,1.2220159650207416
+Utilization (statement / limit),0.03488050215202595,1.0354959618669954

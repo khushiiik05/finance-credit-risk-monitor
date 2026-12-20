@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Raw downloads: rebuilt by scripts/download_data.py (MANIFEST.json is kept)
+data/raw/*
+!data/raw/MANIFEST.json
+
+# SQLite database: rebuilt by scripts/build_database.py
+*.db
+
+# Power BI temp files
+powerbi/*.pbix.bak
+~$*

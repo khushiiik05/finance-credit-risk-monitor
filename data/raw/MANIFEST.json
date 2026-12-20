@@ -1,0 +1,18 @@
+{
+  "dataset": "Default of Credit Card Clients",
+  "source_page": "https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients",
+  "download_url": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+  "licence": "CC BY 4.0",
+  "citation": "Yeh, I. (2009). Default of Credit Card Clients [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C55S3H",
+  "retrieved_utc": "2026-12-12T12:00:30+00:00",
+  "files": {
+    "default_of_credit_card_clients.zip": {
+      "bytes": 5539494,
+      "sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602"
+    },
+    "default of credit card clients.xls": {
+      "bytes": 5539328,
+      "sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933"
+    }
+  }
+}
