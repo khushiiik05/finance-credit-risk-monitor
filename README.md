@@ -47,6 +47,16 @@ A bank's credit-risk team needs to know **which customers are most likely to def
 
 A depth-limited random forest reached AUC 0.770 (+0.012). A gain that small does not justify replacing a model that fits on one page and that a credit committee can check line by line, so the logistic regression is the scoring model.
 
+## Power BI dashboard
+
+**Page 1: Monthly risk pack.** Delinquency trend, roll rates between delinquency buckets, risk by credit limit band, and the riskiest customer segments.
+
+![Monthly risk pack](powerbi/screenshots/risk_pack.png)
+
+**Page 2: Model.** Test-set performance, actual vs predicted default by risk decile, the model's inputs ranked by strength, and error rates by group.
+
+![Model page](powerbi/screenshots/model.png)
+
 ## Recommendation
 
 **Each month, call the top two risk deciles early, before the next payment is due.** In the test set that is 20% of customers (about 6,000 a month at portfolio scale) and reaches **822 of 1,659 defaulters (49.5%)**; 54.8% of the customers contacted would otherwise default.
@@ -108,4 +118,5 @@ finance-credit-risk-monitor/
     figures/                charts used in this README
   powerbi/
     credit_risk_monitor.pbix  the Power BI report (data included, opens without running the scripts)
+    screenshots/            images of the two report pages
 ```
