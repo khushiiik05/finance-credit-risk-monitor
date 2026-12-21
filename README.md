@@ -31,7 +31,7 @@ A bank's credit-risk team needs to know **which customers are most likely to def
 
 1. **SQL** (`sql/`, run in order): load the raw file untouched, clean codes in a staging view, unpivot to a customer × month table, compute month-to-month roll rates, build the model-ready feature view (`v_features`) and KPI views.
 2. **Python** (`notebooks/credit_risk_model.ipynb`): data checks; choose inputs by cross-validation (simplest set within one standard error of the best); fit a **logistic regression** and a depth-limited random forest; choose a cut-off from a cost assumption on training data only; check error rates by sex, age and education; score every customer.
-3. **Power BI** (`powerbi/README.md`): star schema over the exported tables; a monthly risk pack page and a model page, with the DAX measures listed.
+3. **Power BI** (`powerbi/credit_risk_monitor.pbix`): star schema over the exported tables, DAX measures, and two pages: a monthly risk pack and a model page.
 
 **The model:** a logistic regression on six inputs: worst delay and number of late months in the last six, September status (current / 1 month late / 2+ months late), utilization, months with no balance, and credit limit (log scale). **Sex, marital status, age and education are left out.** Sex and marital status are protected grounds and were never considered. In cross-validation, age added under 0.001 AUC and education about 0.001, both within the noise between folds, so neither earned a place.
 
@@ -80,21 +80,23 @@ python scripts/build_database.py  # SQLite load, SQL views, checks, Power BI exp
 jupyter nbconvert --to notebook --execute --inplace notebooks/credit_risk_model.ipynb
 ```
 
-Or open the notebook in Jupyter and run all cells. Then follow `powerbi/README.md` to build the report. Every step can be re-run safely, and results are reproducible (`random_state=42`).
+Or open the notebook in Jupyter and run all cells. Then open `powerbi/credit_risk_monitor.pbix` in Power BI Desktop to see the report.
+
+The large tables in `data/processed/` (`fact_monthly_status.csv`, `dim_customer.csv`, `scores.csv`) are not stored in the repo: the two scripts and the notebook recreate them. Every step can be re-run safely, and results are reproducible (`random_state=42`).
 
 ## Repo layout
 
 ```
-01-finance-credit-risk-monitor/
+finance-credit-risk-monitor/
   README.md
   requirements.txt
   scripts/
     download_data.py        fetch + checksum the raw data
     build_database.py       load to SQLite, run sql/, check, export
   data/
-    raw/                    untouched download (git-ignored) + MANIFEST.json
-    processed/              tables for Power BI, scores, model outputs
-    credit_risk.db          SQLite database (git-ignored, rebuilt by the script)
+    raw/                    MANIFEST.json only (the download itself is git-ignored)
+    processed/              small model outputs: metrics, coefficients, fairness, roll rates
+                            (the large tables are git-ignored and rebuilt by the scripts)
   sql/
     01_staging.sql          code cleaning and labels
     02_monthly_status.sql   customer x month table, delinquency buckets
@@ -105,6 +107,5 @@ Or open the notebook in Jupyter and run all cells. Then follow `powerbi/README.m
     credit_risk_model.ipynb data checks, models, cut-off, fairness, scoring
     figures/                charts used in this README
   powerbi/
-    README.md               build guide: tables, relationships, DAX, pages
-  memo.pdf                  one-page recommendation (to do)
+    credit_risk_monitor.pbix  the Power BI report (data included, opens without running the scripts)
 ```

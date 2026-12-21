@@ -14,3 +14,19 @@ data/raw/*
 # Power BI temp files
 powerbi/*.pbix.bak
 ~$*
+
+# Large generated tables (rebuilt by build_database.py and the notebook).
+# The small model outputs in data/processed/ stay in the repo.
+data/processed/fact_monthly_status.csv
+data/processed/dim_customer.csv
+data/processed/scores.csv
+
+# OS / editor files
+desktop.ini
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets
+.env
